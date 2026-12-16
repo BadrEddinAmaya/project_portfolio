@@ -6,10 +6,21 @@ This Python checkout keeps the basket separate from the stock file. Scanning the
 
 [Open the checkout notebook](Grocery%20Checkout.ipynb) to see a sample sale, the receipt and the stock left after payment.
 
-## Try it
+## Run the checkout
 
-Run the cells in order in Jupyter with Python 3.10 or later. The notebook uses the standard library and creates a small sample inventory in a temporary folder. Prices are in Swedish kronor.
+Download the notebook and open it locally with Python 3.10 or later. GitHub shows a preview. The buttons work in a running Jupyter session.
 
-In the last cell, uncomment the call to start a new sale. Enter an item code such as `101` for one carton of milk, or `101 3` for three. Use `set 101 1` to change the total to one. Type `pay` to finish or `cancel` to discard the basket.
+```sh
+python -m pip install jupyterlab ipywidgets
+python -m jupyterlab
+```
 
-The example assumes one checkout at a time. Two registers sharing a file could overwrite each other’s sales.
+Open **Grocery Checkout.ipynb**, select **Run All Cells** and scroll to **Try the checkout**.
+
+1. Press **+** once for milk and twice for apples. The total should be 23.40 SEK.
+2. Use **−** to put an item back. The buttons stop at zero and at the stock limit.
+3. Choose **Clear basket** to cancel or **Pay** to save the sale and display the receipt.
+
+The next customer starts with the remaining stock. Running all cells again resets the sample inventory. The demo uses a temporary CSV file and simulates payment. It assumes one register at a time.
+
+The final cell also supports typed commands. It uses a separate inventory so it won’t affect the buttons.
