@@ -1,10 +1,8 @@
 # Prime factorization
 
-How can we split a batch of integers into prime powers without searching for the same divisors from scratch each time?
+Take −756. Dividing by 2 twice leaves 189. Dividing by 3 three times leaves 7, so the full factorization is −1 × 2² × 3³ × 7.
 
-The notebook builds a shared list of primes using the sieve of Eratosthenes. For each number, it divides out every copy of a prime before moving on. The search ends as soon as the next prime squared exceeds the remaining value.
-
-For example, −756 = −1 × 2² × 3³ × 7. The sign is recorded separately.
+For a whole list of numbers, it makes sense to find the possible prime divisors once. I used the sieve of Eratosthenes to build that list. Each number only needs part of it. In the example above, the next prime to try would be 5, but 5² already exceeds 7.
 
 - [Open the Python notebook](Prime%20Factorization.ipynb) to explore the implementation and tests.
 - [Read the one-page report](Prime%20Factorization.pdf) for a worked example, complexity analysis and validation results.

@@ -1,8 +1,8 @@
-# Prime testing in Python
+# Testing for primes in Python
 
-How much does the size of an integer tell us about the cost of checking whether it is prime? This project compares two ways to answer that question. Trial division searches for a factor. Miller–Rabin looks for evidence that rules out a prime.
+Two 12-digit numbers can take very different amounts of time to check. If one is divisible by 3, trial division finds a factor almost immediately. If the other is prime, it has to keep looking all the way to the square root.
 
-The benchmark holds digit count constant while varying the factors. On 12-digit primes, Miller–Rabin was about 558 times faster in this run. On 12-digit odd multiples of three, trial division was about 15 times faster because its first odd divisor worked.
+I compared trial division and Miller–Rabin on primes, odd multiples of 3 and products of two similarly sized primes. In this run, Miller–Rabin was about 558 times faster on 12-digit primes. Trial division was about 15 times faster on 12-digit multiples of 3.
 
 - [Read the report](Prime%20Testing.pdf) for results, assumptions and limitations.
 - [Explore the notebook](Prime%20Testing.ipynb) for the implementations, checks and benchmark.
